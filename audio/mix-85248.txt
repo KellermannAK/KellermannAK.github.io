@@ -1,0 +1,13 @@
+set 85248  10 songs  135 BPM  48:39
+    0:00  start         Granix Jorkaem – Sunken Moment III  [seed 406847, D# minor (2A)]
+    5:27  filter blend  Broken Piston – Phantom Overpass (Dub)  [seed 138955, A# phrygian (3A)]
+   10:40  fast blend    Axzern – Endless Ritual  [seed 75064, A# minor (3A)]
+   15:24  fast blend    Axtrih Unit – Sleepless Mass II (Dub)  [seed 534537, D# minor (2A)]
+   20:08  filter blend  Dalloth – Phase  [seed 574133, D# minor (2A)]
+   25:50  fast blend    Ulzean Unit – Phantom / Pylon  [seed 275010, G# phrygian (1A)]
+   29:23  slow blend    Lordos Peion – Core  [seed 519283, C# minor (12A)]
+   34:50  cut           Pezesk Assembly – Glitch of Frontier  [seed 596648, F# minor (11A)]
+   38:52  fast blend    Vinrian – Absolute Distance  [seed 316751, C# minor (12A)]
+   43:22  slow blend    Halzesk Systems – Monk  [seed 915998, F# minor (11A)]
+rendered in 241.7s = 12x realtime
+peak -0.80 dBFS, rms -10.2 dBFS -> ../_site/audio/mix-85248.wav

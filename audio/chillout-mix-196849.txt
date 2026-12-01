@@ -1,0 +1,13 @@
+set 196849  10 songs  69 BPM  45:33
+    0:00  start         Elaneen – Muted Maple (Acoustic Version)  [seed 221346, B major (1B)]
+    4:38  slow blend    Elaneen – Late Velvet  [seed 307485, F# dorian (11A)]
+    8:48  slow blend    Aemaen Norume – Hushed Tea (Acoustic Version)  [seed 164505, F# dorian (11A)]
+   12:59  slow blend    Ilanelo Erilaia – Quiet Letter (Piano Version)  [seed 688674, F# minor (11A)]
+   18:05  slow blend    Lenoi Sound Garden – Falling Tides  [seed 293021, B major (1B)]
+   22:15  filter blend  Norliora Lemana & Quiet Orchard – Amber Amber III  [seed 291863, F# dorian (11A)]
+   25:30  slow blend    Quiet Orchard – Gelassenheit  [seed 618000, B major (1B)]
+   28:45  slow blend    Nosaari – Coast  [seed 363629, F# major (2B)]
+   34:19  fast blend    Silraa – Wellen  [seed 413356, C# major (3B)]
+   39:25  slow blend    Early Bay – Pebble / Midnight  [seed 148690, C# dorian (12A)]
+rendered in 292.5s = 9x realtime
+peak -2.14 dBFS, rms -20.3 dBFS -> ../_site/audio/chillout-mix-196849.wav

@@ -1,0 +1,13 @@
+set 173092  10 songs  124 BPM  49:05
+    0:00  start         Nimio Fetain – Dreamy Secret (Piano Mix)  [seed 850933, C dorian (5A)]
+    5:09  filter blend  Smooth Window – Palm (Extended Mix)  [seed 234866, G dorian (6A)]
+    9:01  slow blend    Lulora – Saturday of Whisper  [seed 924307, G dorian (6A)]
+   13:56  fast blend    Tiamiy – Midnight Boulevard  [seed 833227, G dorian (6A)]
+   18:19  fast blend    Nelvea Roloel – Mystery Ibiza '95  [seed 558030, C minor (5A)]
+   21:40  slow blend    Silver Thunder – Shine  [seed 656670, F dorian (4A)]
+   27:21  filter blend  Bonoin Experience – Touching Stars  [seed 267903, A# minor (3A)]
+   33:01  filter blend  Warm Satin – Liquid Glow (Extended Mix)  [seed 589215, D# dorian (2A)]
+   38:11  slow blend    Zelai Ensemble – Window of Silk (Club Mix)  [seed 890772, A# minor (3A)]
+   43:52  slow blend    Lulora – Sweet Angel (Piano Mix)  [seed 575606, D# dorian (2A)]
+rendered in 276.6s = 11x realtime
+peak -0.80 dBFS, rms -14.4 dBFS -> ../_site/audio/house-mix-173092.wav
