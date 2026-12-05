@@ -1,0 +1,13 @@
+set 725232  10 songs  74 BPM  40:45
+    0:00  start         Elaliei Tilia – Floating Breeze  [seed 29962, G minor (6A)]  sub/pluck_lead/organ/pluck_arp/choir_pad/drone_slow
+    4:19  slow blend    Elaneen – Blue Letter (Acoustic Version)  [seed 801179, D dorian (7A)]  organ_bass/flute/organ/pluck_arp/breakdown_pad/air_breath
+    9:04  filter blend  Early Bay & Elaliei Tilia – Endless Window (Piano Version)  [seed 228955, A major (11B)]  sub/organ/vox_stab/organ/string_pad/air_breath
+   12:06  slow blend    Early Bay – Silver Rain IV  [seed 540919, D minor (7A)]  organ_bass/flute/vox_stab/soft_bell/string_pad/air_breath
+   15:34  slow blend    Drifting Harbour – Strings of Drift  [seed 837890, D minor (7A)]  sub/organ/vox_stab/soft_bell/string_pad/air_breath
+   19:01  slow blend    Ilanelo Erilaia – Warm River (Piano Version)  [seed 525239, D dorian (7A)]  pluck_bass/glide/organ/soft_bell/breakdown_pad/drone_slow
+   23:21  fast blend    Marnaelle – Amber  [seed 825073, A minor (8A)]  sub/flute/organ/organ/string_pad/drone_dark
+   28:32  fast blend    Pure Rain – Cool Harbour  [seed 105923, D dorian (7A)]  pluck_bass/soft_bell/vox_stab/hollow_square/choir_pad/air_choir
+   32:00  filter blend  Pale Sunset – Drifting Footsteps  [seed 234805, G dorian (6A)]  sub/pluck_lead/organ/organ/breakdown_pad/air_breath
+   35:53  slow blend    Elaliei Tilia – Evening No. 7 (Piano Version)  [seed 541999, D dorian (7A)]  pluck_bass/organ/vox_stab/organ/choir_pad/air_breath
+rendered in 487.6s = 5x realtime
+peak -0.80 dBFS, rms -22.2 dBFS -> ../_site/audio/chillout-mix-725232.wav

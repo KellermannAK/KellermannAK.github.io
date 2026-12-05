@@ -1,0 +1,13 @@
+set 733151  10 songs  180 BPM  37:54
+    0:00  start         D.U.L. – Collapse (Tool)  [seed 357012, D minor (7A)]  speedbass_pluck/speedbass_brass/hollow_square/film_horn/film_strings/film_glide
+    4:05  cut           Kaloen – Synthetic Glitch (Dub)  [seed 445160, G minor (6A)]  speedbass_pluck/speedbass_pluck_arp/dub_chord/epic_synth_lead/epic_synth_pad/epic_synth_glide
+    7:28  filter blend  Kalnir – Primal Echo (Tool)  [seed 201102, D phrygian (7A)]  speedbass_pluck/speedbass_supersaw/hollow_square/film_horn/film_strings/film_glide
+   11:44  fast blend    Irroul Project – Ash of Basalt  [seed 398887, D minor (7A)]  speedbass_pluck/speedbass_brass/hollow_square/film_horn/film_strings/film_glide
+   15:28  filter blend  Y.L.Y. & Norkan – Puls  [seed 567809, G minor (6A)]  speedbass_pluck/speedbass_reese_lead/rave_stab/film_horn/film_strings/film_glide
+   18:50  slow blend    Irrien – Subsonic Night  [seed 198125, D phrygian (7A)]  speedbass_pluck/speedbass_supersaw/dub_chord/film_horn/film_strings/film_glide
+   23:28  fast blend    Ulniex – Analog Breath (Tool)  [seed 372669, D minor (7A)]  speedbass_pluck/speedbass_brass/hollow_square/film_horn/film_strings/film_glide
+   26:18  filter blend  Tarak Salois – Steel 137  [seed 471942, G minor (6A)]  speedbass_pluck/speedbass_supersaw/dub_chord/film_horn/film_strings/film_glide
+   29:52  slow blend    Ulniex – Cipher of Mass (Tool)  [seed 192645, D minor (7A)]  speedbass_pluck/speedbass_pluck_lead/hollow_square/film_horn/film_strings/film_glide
+   33:25  filter blend  Kazes – Shattered Phantom  [seed 677527, G minor (6A)]  speedbass_pluck/speedbass_brass/dub_chord/film_horn/film_strings/film_glide
+rendered in 356.2s = 6x realtime
+peak -0.80 dBFS, rms -11.4 dBFS -> ../_site/audio/speedbass-mix-733151.wav

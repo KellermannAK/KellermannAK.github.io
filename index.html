@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techno Generator</title>
+<meta name="description" content="Endless electronic music generated live in your browser – techno and house, fully algorithmic and synthesized, no samples. The music is not AI-generated – only this website is. Plus DJ mixes from the current engine version.">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="app/genre.js"></script>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --panel: #17171b;
+    --line: #2a2a31;
+    --text: #e9e9ee;
+    --muted: #8d8d99;
+    --accent: #ff3d5a;
+    --accent-dim: rgba(255, 61, 90, 0.12);
+    --accent-line: rgba(255, 61, 90, 0.35);
+    --accent2: #ffb13d;
+    --code: #c9c9d3;
+    --heart: #ff4d6d;
+    --label-ink: #ffffff;
+  }
+  /* Deprecated first house (never shown): violet night with an amber accent. */
+  html[data-genre="house_old"] {
+    --bg: #170d24;
+    --panel: #22143a;
+    --line: #3a2858;
+    --text: #f4ecfa;
+    --muted: #a995c2;
+    --accent: #ffb347;
+    --accent-dim: rgba(255, 179, 71, 0.13);
+    --accent-line: rgba(255, 179, 71, 0.4);
+    --accent2: #ff7ab8;
+    --code: #e2d6ee;
+    --heart: #ff7ab8;
+    --label-ink: #2a1636;
+  }
+  html[data-genre="house_old"] .play, html[data-genre="house_old"] .acc-btn.in { color: #2a1636; }
+  /* House: deep teal night with a warm coral accent. */
+  html[data-genre="house"] {
+    --bg: #0b1f22;
+    --panel: #12302f;
+    --line: #23504c;
+    --text: #e9f6f3;
+    --muted: #8fb5ae;
+    --accent: #ff8a65;
+    --accent-dim: rgba(255, 138, 101, 0.13);
+    --accent-line: rgba(255, 138, 101, 0.4);
+    --accent2: #7fe0c8;
+    --code: #d3ebe6;
+    --heart: #ff8a65;
+    --label-ink: #10302d;
+  }
+  html[data-genre="house"] .play, html[data-genre="house"] .acc-btn.in { color: #10302d; }
+  /* Chillout: dusk blue with a soft sand accent. */
+  html[data-genre="chillout"] {
+    --bg: #16202e;
+    --panel: #1d2b3d;
+    --line: #2e4258;
+    --text: #e8eef5;
+    --muted: #94a8bd;
+    --accent: #e6c79c;
+    --accent-dim: rgba(230, 199, 156, 0.13);
+    --accent-line: rgba(230, 199, 156, 0.4);
+    --accent2: #86b6d6;
+    --code: #d3dfec;
+    --heart: #e6a8a0;
+    --label-ink: #1b2a3b;
+  }
+  html[data-genre="chillout"] .play, html[data-genre="chillout"] .acc-btn.in { color: #1b2a3b; }
+  /* Speedbass: near-black wine with an acid lime accent (rave flyer). */
+  html[data-genre="speedbass"] {
+    --bg: #14090f;
+    --panel: #22111b;
+    --line: #3d2030;
+    --text: #f6ecf1;
+    --muted: #b896a8;
+    --accent: #c6ff3d;
+    --accent-dim: rgba(198, 255, 61, 0.12);
+    --accent-line: rgba(198, 255, 61, 0.4);
+    --accent2: #ff4f8b;
+    --code: #ecdbe4;
+    --heart: #ff4f8b;
+    --label-ink: #1a0b13;
+  }
+  html[data-genre="speedbass"] .play, html[data-genre="speedbass"] .acc-btn.in { color: #1a0b13; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    transition: background-color 0.35s ease;
+    overflow-x: hidden;
+  }
+  #stage { overflow-x: clip; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; position: relative; background: var(--bg); transition: background-color 0.35s ease; }
+  h1 { padding-right: 56px; }
+  h1 span { color: var(--accent); }
+  .tagline { color: var(--muted); margin: 0 0 4px; padding-right: 56px; min-height: 2.6em; transition: opacity 0.6s ease; }
+  .tagline.fade { opacity: 0; }
+  .site-url { margin: 0 0 8px; font-size: 0.85rem; letter-spacing: 0.02em; }
+  .site-url a { color: var(--accent); text-decoration: none; }
+  .genre-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 4px; user-select: none; }
+  .g-name { flex: 0 1 auto; min-width: 7ch; text-align: center; margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+  .g-name::after { content: "."; color: var(--accent); }
+  /* Status label above the genre name (genre.js: `badge`); the space stays reserved so switching genres does not jump. */
+  .g-badge { display: block; width: max-content; margin: 14px auto -10px; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1.5px solid var(--accent); background: var(--panel); }
+  .g-badge.off { visibility: hidden; }
+  .g-arrow {
+    width: 46px; height: 46px; border-radius: 50%; flex: none; cursor: pointer;
+    display: grid; place-items: center; padding: 0;
+    background: var(--panel); color: var(--text); border: 1.5px solid var(--line);
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .g-arrow:hover { border-color: var(--accent); color: var(--accent); }
+  .g-arrow:active { transform: scale(0.92); }
+  .g-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .g-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 4px; }
+  .g-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background 0.3s; }
+  .g-dots span.on { background: var(--accent); }
+  .heart { flex: none; background: none; border: 0; padding: 4px; color: var(--muted); cursor: pointer; line-height: 0; border-radius: 50%; }
+  .heart svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: transform 0.15s; }
+  .heart:hover { color: var(--heart); }
+  .heart:active svg { transform: scale(0.85); }
+  .heart.on { color: var(--heart); }
+  .heart.on svg { fill: currentColor; }
+  .dl { flex: none; display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 4px; color: var(--muted); cursor: pointer; border-radius: 12px; font: inherit; font-size: .78rem; }
+  .dl svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dl:hover { color: var(--accent); }
+  .dl.busy { color: var(--accent); cursor: progress; }
+  .dl.busy svg { animation: dlpulse 1s ease-in-out infinite; }
+  .dl.dl-note { color: var(--accent); }
+  .dl .dl-text:empty { display: none; }
+  @keyframes dlpulse { 50% { opacity: .35; } }
+  .dl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 4px; }
+  .dl-row .dl { border: 1px solid var(--line); padding: 6px 12px 6px 8px; font-size: .9rem; color: var(--text); }
+  .song-icons { display: flex; align-items: center; gap: 2px; }
+  .song-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .cam { display: flex; align-items: center; gap: 4px; }
+  ol.favlist { margin-top: 0; }
+  ol.favlist li { grid-template-columns: 1fr auto; cursor: default; }
+  ol.favlist .how { grid-column: 1; }
+  /* ---- visuals mode: turntables and a mixer instead of the lower part of the page ---- */
+  .vis-btn {
+    position: absolute; top: var(--btn-top, 34px); right: 64px; z-index: 21;
+    width: 40px; height: 40px; border-radius: 50%; padding: 0;
+    display: grid; place-items: center; cursor: pointer;
+    background: var(--panel); color: var(--muted); border: 1.5px solid var(--line);
+  }
+  .vis-btn:hover { color: var(--text); border-color: var(--muted); }
+  .vis-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+  h1 { padding-right: 56px; }
+  .tagline { padding-right: 56px; }
+  #visuals { display: none; }
+  html[data-visuals="1"] #visuals { display: block; }
+  /* Below the turntables: messages, download note, counters, build, terms, privacy. */
+  #lower { max-width: 640px; margin: 0 auto; }
+  .vis-note { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 18px 0 0; }
+  .vis-note a { color: var(--accent); }
+  #lv-error, #lv-slow { text-align: center; }
+  #lower .counters { margin-top: 18px; }
+  #lower footer { text-align: center; margin-top: 14px; }
+  html[data-visuals="1"] main { max-width: 1040px; }
+  html[data-visuals="1"] .genre-nav { margin-top: 0; }
+  .vis { display: grid; gap: 16px; margin-top: 18px; grid-template-columns: 1fr; justify-items: center; }
+  .vis-deck { width: min(100%, 330px); }
+  .tt { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45)); }
+  .tt-body { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+  .tt-platter { fill: #1d1d22; stroke: #34343b; stroke-width: 1.5; }
+  .tt-label { fill: var(--accent); }
+  .tt-pivot { fill: #2a2a31; stroke: #4a4a54; stroke-width: 1.5; }
+  .tt-tube { stroke: #c4c4cc; stroke-width: 3.6; stroke-linecap: round; }
+  .tt-head { fill: #e4e4ea; stroke: #888; stroke-width: 0.8; }
+  .arm { transform-origin: 196px 30px; transform: rotate(-18deg); transition: transform 0.9s ease; }
+  .arm.down { transform: rotate(0deg); }
+  .vis-cap { text-align: center; min-height: 3em; margin-top: 6px; line-height: 1.3; }
+  .vis-cap b { display: block; font-size: 1.05rem; }
+  .vis-cap span { color: var(--muted); font-size: 0.9rem; }
+  .vis-mixer {
+    width: min(100%, 330px); padding: 14px; border-radius: 16px; background: var(--panel);
+    border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); order: 0;
+  }
+  .mx-src { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+  .mx-src button { flex: 1; padding: 5px 0; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 700 0.75rem system-ui, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  .mx-src button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .mx-src button:disabled { opacity: 0.4; cursor: default; }
+  .mx-src button { letter-spacing: 0.05em; white-space: nowrap; padding: 5px 4px; }
+  .mx-src .src-fav { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .mx-src .src-fav svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+  .mx-src .src-fav:not([aria-pressed="true"]):not(:disabled) svg { color: var(--heart); }
+  .mx-mixbar .dl { padding: 0 4px; }
+  .mx-mixbar .dl svg { width: 18px; height: 18px; }
+  #mx-mname { flex: 1; text-align: center; }
+  .mx-transport { display: flex; align-items: center; gap: 10px; }
+  .mx-skip { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .mx-skip svg { width: 16px; height: 16px; fill: currentColor; }
+  .mx-skip:hover { border-color: var(--muted); }
+  .mx-mixbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
+  .mx-mixbar button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
+  .mx-seek { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mx-seek input { flex: 1; accent-color: var(--accent); min-width: 0; }
+  [hidden] { display: none !important; }
+  .mx-lcd { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: #0b0d0b; color: #8dffb0; font: 600 0.9rem ui-monospace, Menlo, Consolas, monospace; }
+  .mx-lcd b { font-size: 1.3rem; }
+  .mx-sec { margin-top: 8px; text-align: center; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
+  .mx-mid { display: grid; grid-template-columns: 56px 1fr 56px; gap: 8px; margin-top: 10px; align-items: stretch; }
+  .mx-ch { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .mx-lows { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .mx-lows.on { color: #0b0d0b; background: #8dffb0; border-color: #8dffb0; }
+  .mx-lows.off { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .mx-fader { position: relative; width: 12px; height: 150px; border-radius: 6px; background: #0b0b0e; border: 1px solid var(--line); }
+  .mx-fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 6px; background: linear-gradient(to top, var(--accent2), var(--accent)); opacity: 0.55; }
+  .mx-knob { position: absolute; left: -9px; width: 28px; height: 14px; border-radius: 3px; background: linear-gradient(#e8e8ee, #9a9aa4); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+  .mx-name { font-weight: 800; color: var(--muted); }
+  .mx-center { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+  .mx-leds { display: flex; flex-direction: column-reverse; gap: 3px; height: 70px; justify-content: flex-start; }
+  .mx-leds { flex-direction: row; height: auto; gap: 3px; }
+  .mx-leds i { width: 8px; height: 14px; border-radius: 2px; background: #1a1a20; }
+  .mx-leds i.on { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  .mx-leds i.on:nth-child(n+8) { background: var(--accent2); box-shadow: 0 0 6px var(--accent2); }
+  .mx-play { width: 62px; height: 62px; border-radius: 50%; border: 0; cursor: pointer; background: var(--accent); color: #fff; display: grid; place-items: center; }
+  html[data-genre="house_old"] .mx-play { color: #2a1636; }
+  html[data-genre="house"] .mx-play { color: #10302d; }
+  html[data-genre="chillout"] .mx-play { color: #1b2a3b; }
+  .mx-play:disabled { opacity: 0.6; cursor: progress; }
+  .mx-play svg { width: 26px; height: 26px; fill: currentColor; }
+  .mx-play .ico-pause { display: none; }
+  .mx-play[data-state="playing"] .ico-play { display: none; }
+  .mx-play[data-state="playing"] .ico-pause { display: block; }
+  .mx-center input[type=range] { width: 100%; accent-color: var(--accent); }
+  .mx-row { display: flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .rate { background: none; border: 1px solid var(--line); border-radius: 50%; width: 34px; height: 34px; padding: 0; font-size: 1rem; line-height: 1; cursor: pointer; }
+  .rate:hover { border-color: var(--muted); }
+  .mx-new { padding: 5px 10px; font-size: 0.8rem; }
+  .mx-knobs { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .mx-knobs[hidden] { display: none; }
+  .kn-tgts { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+  .kn-tgt { padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 0.72rem system-ui, sans-serif; cursor: pointer; position: relative; }
+  .kn-tgt[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .kn-tgt.live::after { content: ""; position: absolute; top: -2px; right: -2px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); }
+  .kn-row { display: flex; justify-content: center; gap: 14px; margin-top: 8px; }
+  .kn { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 10px; outline-offset: 2px; }
+  .kn:active { cursor: grabbing; }
+  .kn svg { width: 52px; height: 52px; }
+  .kn span { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .kn.on span { color: var(--accent); }
+  .kn-track { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+  .kn-val { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+  .kn-cap { fill: #1c1c22; stroke: #34343c; stroke-width: 1; }
+  .kn-ptr { stroke: #e8e8ee; stroke-width: 2.4; stroke-linecap: round; }
+  .mx-next { margin-top: 10px; min-height: 1.4em; text-align: center; color: var(--muted); font-size: 0.82rem; }
+  /* Phones: the turntables and the mixer fit the first screen (the two turntables sit side by
+     side above the mixer, visuals.js shrinks the block); the notes, counters, terms and privacy
+     follow below and are reached by scrolling. */
+  @media (max-width: 899px) {
+    html[data-visuals="1"] main { padding: 12px 12px 24px; }
+    html[data-visuals="1"] h1 { font-size: 1.45rem; margin-bottom: 2px; }
+    html[data-visuals="1"] .tagline { font-size: 0.78rem; line-height: 1.35; margin-bottom: 2px; }
+    html[data-visuals="1"] .genre-nav { margin: 6px 0 2px; gap: 8px; }
+    html[data-visuals="1"] .g-arrow { width: 38px; height: 38px; }
+    html[data-visuals="1"] .g-name { font-size: 1.3rem; }
+    html[data-visuals="1"] .g-dots { margin-bottom: 0; }
+    html[data-visuals="1"] { --btn-top: 12px; }
+    .vis { grid-template-columns: 1fr 1fr; grid-template-areas: "a b" "m m"; gap: 6px 10px; margin-top: 6px; align-items: start; justify-items: stretch; width: 100%; }
+    .vis > .vis-deck[data-i="0"] { grid-area: a; width: 100%; }
+    .vis > .vis-deck[data-i="1"] { grid-area: b; width: 100%; }
+    .vis > .vis-mixer { grid-area: m; width: 100%; max-width: 380px; justify-self: center; padding: 10px; }
+    .vis-cap { min-height: 2.4em; margin-top: 2px; }
+    .vis-cap b { font-size: 0.85rem; }
+    .vis-cap span { font-size: 0.75rem; }
+    .mx-fader { height: 96px; }
+    .mx-play { width: 52px; height: 52px; }
+    .mx-center { gap: 6px; }
+    .mx-mid { margin-top: 6px; }
+    .mx-sec { margin-top: 4px; }
+    .mx-next { margin-top: 6px; }
+  }
+  @media (min-width: 900px) {
+    .vis { grid-template-columns: 1fr 340px 1fr; align-items: center; gap: 22px; }
+    .vis-deck { width: 100%; max-width: 360px; }
+    .vis-mixer { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .arm { transition: none; } }
+  .counters { display: flex; flex-direction: column; align-items: center; gap: 1px; margin: 40px 0 0; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
+  .counters b { color: var(--text); font-weight: 600; margin-right: 4px; }
+  .acc-btn {
+    position: absolute; top: var(--btn-top, 34px); right: 16px; z-index: 21;
+    width: 40px; height: 40px; border-radius: 50%; padding: 0;
+    display: grid; place-items: center; cursor: pointer;
+    background: var(--panel); color: var(--muted); border: 1.5px solid var(--line);
+  }
+  .acc-btn:hover { color: var(--text); border-color: var(--muted); }
+  .acc-btn.in { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .acc-panel {
+    position: absolute; top: 82px; right: 16px; z-index: 20;
+    width: min(330px, calc(100vw - 32px)); padding: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+  .acc-panel[hidden] { display: none; }
+  .acc-form { display: grid; gap: 6px; }
+  .acc-form input, .acc-panel input[type="password"] { min-width: 0; }
+  .acc-panel a { color: var(--accent); }
+  .acc-line { margin: 0 0 10px; line-height: 1.4; }
+  .acc-line small { color: var(--muted); }
+  .acc-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; color: var(--muted); font-size: 0.85rem; cursor: pointer; }
+  .acc-opt input { margin-top: 3px; accent-color: var(--accent); }
+  .acc-opt small { display: block; font-size: 0.8rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 36px 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 8px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+  .title { font-weight: 700; font-size: 1.15rem; }
+  .meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pill {
+    margin-left: auto;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 0 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  audio { width: 100%; height: 40px; }
+  ol.tracks { list-style: none; margin: 12px 0 0; padding: 0; }
+  ol.tracks li {
+    display: grid;
+    grid-template-columns: 3.4em 1fr auto;
+    gap: 2px 10px;
+    align-items: baseline;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  ol.tracks li:hover { background: rgba(255, 255, 255, 0.04); }
+  ol.tracks li.now { background: var(--accent-dim); }
+  ol.tracks li.now .time { color: var(--accent); }
+  .time { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .song-key { font-weight: 600; }
+  .how { color: var(--muted); font-size: 0.85rem; grid-column: 2; }
+  .cam { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+  pre {
+    margin: 8px 0 0;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 8px;
+    overflow-x: auto;
+    font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--code);
+  }
+  .live { border-color: var(--accent-line); }
+  .play {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; margin: 6px 0 4px; padding: 16px;
+    border: 0; border-radius: 12px;
+    background: var(--accent); color: #fff;
+    font: 600 1.1rem/1 system-ui, sans-serif; cursor: pointer;
+  }
+  .play:disabled { opacity: 0.6; cursor: progress; }
+  .play svg { width: 22px; height: 22px; fill: currentColor; }
+  .play .ico-pause { display: none; }
+  .play[data-state="playing"] .ico-play { display: none; }
+  .play[data-state="playing"] .ico-pause { display: inline; }
+  .live-now { margin-top: 14px; }
+  .now-song { font-size: 1.25rem; font-weight: 700; }
+  .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-top: 12px; }
+  .section-name { font-weight: 600; color: var(--accent); }
+  .track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+  .track > div { height: 100%; width: 0; background: var(--accent); transition: width 0.3s linear; }
+  .track.energy > div { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+  .label { color: var(--muted); font-size: 0.85rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 16px; }
+  .controls label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; flex: 1 1 180px; }
+  .controls input[type=range] { flex: 1; accent-color: var(--accent); }
+  .btn {
+    background: transparent; color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 0.9rem; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .seed-row { display: flex; gap: 8px; margin-top: 8px; }
+  .seed-row input, .acc-form input {
+    flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; font: inherit;
+  }
+  .fb-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .fb-row .label { flex: 1; }
+  .thumb { font-size: 1.15rem; padding: 6px 12px; }
+  dialog#fb-dialog {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px; width: min(460px, calc(100vw - 32px)); margin: auto;
+  }
+  dialog#fb-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .fb-thumbs { display: flex; gap: 10px; }
+  .fb-thumb {
+    flex: 1; font-size: 1.6rem; padding: 10px; border-radius: 10px; cursor: pointer;
+    background: var(--bg); border: 1px solid var(--line); opacity: 0.45;
+  }
+  .fb-thumb.on { opacity: 1; border-color: var(--accent); }
+  .fb-where { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 0.85rem; margin: 12px 0; }
+  .fb-where b { color: var(--text); font-weight: 600; }
+  .fb textarea {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px; font: inherit; resize: vertical;
+  }
+  .fb-actions { display: flex; gap: 10px; }
+  .fb-actions .btn { flex: 1; }
+  .fb-actions .play { flex: 2; margin: 0; padding: 10px; font-size: 1rem; }
+  .fb-list { list-style: none; margin: 0 0 12px; padding: 0; }
+  .fb-list li { display: grid; grid-template-columns: 1.8em 1fr auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .fb-icon { font-size: 1.1rem; }
+  .fb-w { color: var(--muted); font-size: 0.85rem; }
+  .fb-c { font-size: 0.95rem; }
+  .fb-del { background: none; border: 0; color: var(--muted); font-size: 1rem; cursor: pointer; padding: 2px 6px; }
+  .linkbtn { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; font: inherit; cursor: pointer; }
+  #fb-toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+    background: var(--line); color: var(--text); padding: 10px 16px; border-radius: 999px;
+    font-size: 0.9rem; opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none; z-index: 10;
+    max-width: calc(100vw - 32px);
+  }
+  #fb-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #fb-toast.show { pointer-events: auto; }
+  .fb-toast-action { margin-left: 12px; color: var(--accent); }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
+  footer code { color: var(--text); }
+  .err { color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage">
+<main id="face">
+  <header id="g-head">
+    <h1 class="site-title">Techno<span>.</span>Generator</h1>
+    <p class="tagline" id="tagline">Completely algorithmically generated and synthesized. No samples. The music is not AI-generated – only this website is.</p>
+    <p class="site-url"><a href="https://kellermannak.github.io/">kellermannak.github.io</a></p>
+    <div class="g-badge off" id="g-badge" aria-live="polite">&nbsp;</div>
+    <nav class="genre-nav" aria-label="Genre">
+      <button class="g-arrow" id="g-prev" aria-label="Previous genre"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="g-name" id="g-name" aria-live="polite">Techno</div>
+      <button class="g-arrow" id="g-next" aria-label="Next genre"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </nav>
+    <div class="g-dots" id="g-dots" aria-hidden="true"></div>
+  </header>
+
+  <section id="visuals" hidden aria-label="Visuals"></section>
+
+  <div id="lower">
+  <p class="err" id="lv-error" hidden></p>
+  <p class="label" id="lv-slow" hidden style="margin:8px 0 0;color:#ffb13d"></p>
+  <p class="vis-note">Free to use, also commercially. Registered users can download the playing song or the whole mix
+  (download buttons in the mixer) – <a href="#terms">terms</a>.</p>
+  <p class="counters" id="g-counters" hidden></p>
+  <!-- The former list page: kept hidden, its controls drive the live set behind the mixer. -->
+  <div id="classic" hidden>
+  <h2>Live</h2>
+  <section class="card live">
+    <div class="head">
+      <span class="title" id="lv-card-title">Endless set</span>
+      <span class="pill" id="lv-cam">live</span>
+    </div>
+    <button class="play" id="lv-play" data-state="idle">
+      <svg class="ico-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+      <span>Start live</span>
+    </button>
+    <div class="live-now" id="lv-info" hidden>
+      <div class="song-row"><div class="now-song" id="lv-song">–</div><span class="song-icons"><span id="lv-dl-slot"></span><button class="heart" id="lv-fav" aria-label="Add to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4C5.2 15.2 3 12.1 3 8.9 3 6.2 5 4.5 7.3 4.5c1.9 0 3.5 1.1 4.7 3 1.2-1.9 2.8-3 4.7-3C19 4.5 21 6.2 21 8.9c0 3.2-2.2 6.3-9 11.5z"/></svg></button></span></div>
+      <div id="lv-artist" style="font-weight:500"></div>
+      <div class="meta" id="lv-key" style="font-size:.9rem;margin-top:2px"></div>
+      <div class="row"><span class="section-name" id="lv-section">–</span><span class="label" id="lv-bars"></span></div>
+      <div class="track"><div id="lv-progress"></div></div>
+      <div class="row"><span class="label">Energy</span></div>
+      <div class="track energy"><div id="lv-energy"></div></div>
+      <div class="row"><span id="lv-next"></span></div>
+      <div class="row"><span class="label" id="lv-time"></span><span class="label" id="lv-songbar"></span></div>
+      <div class="fb-row">
+        <span class="label">Feedback on this moment</span>
+        <button class="btn thumb" id="lv-up" aria-label="Thumbs up">👍</button>
+        <button class="btn thumb" id="lv-down" aria-label="Thumbs down">👎</button>
+        <button class="btn thumb" id="lv-idea" aria-label="Idea">💡</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label>Volume <input type="range" id="lv-vol" min="0" max="1" step="0.01" value="0.85"></label>
+      <button class="btn" id="lv-new">New set</button>
+    </div>
+    <details>
+      <summary>Set seed (same seed = same set)</summary>
+      <div class="seed-row"><input id="lv-seed" inputmode="numeric" aria-label="Set seed"><button class="btn" id="lv-seed-go">Start</button></div>
+      <div class="seed-row" style="align-items:center">
+        <label class="label" for="lv-eco" style="flex:1">Economy mode (half the CPU load, no top highs)</label>
+        <select id="lv-eco" class="btn">
+          <option value="auto">Auto</option>
+          <option value="on">On</option>
+          <option value="off">Off</option>
+        </select>
+      </div>
+      <p class="label" id="lv-diag" hidden style="margin:10px 0 0">Diagnostics appear after start.</p>
+    </details>
+  </section>
+
+  <h2 id="fb-title">Your feedback</h2>
+  <section class="card" id="fb-inbox"></section>
+
+  <h2>Mixes</h2>
+  <div id="mixes"><p class="meta">Loading…</p></div>
+
+  <h2 id="fav-title">Favorites</h2>
+  <section class="card" id="favs"></section>
+
+  <h2 id="songs-title">Single songs</h2>
+  <div id="songs"></div>
+  </div>
+
+  <footer id="foot"></footer>
+  <details id="terms" style="margin-top:12px;color:var(--muted);font-size:.85rem">
+    <summary style="cursor:pointer">Terms of use for downloads</summary>
+    <p>Registered users can download mixes and single songs. You may use this music freely and without fee, also
+    commercially: as background music in shops, cafés, venues and events, in videos, podcasts, streams, games and apps,
+    and in your own productions. No attribution is required (a mention of Techno.Generator is appreciated).</p>
+    <p>Not allowed: selling or licensing the music itself (as files, on carriers or as part of music collections, sample
+    packs or libraries), distributing it as music on download stores or streaming services, registering it with
+    content-identification or royalty systems (e.g. Content ID, collecting societies), or claiming authorship or other
+    rights to it.</p>
+    <p>Every downloaded file names its origin and these terms in its metadata; please keep them. The music is provided as
+    it is, without any warranty. These terms may be updated; the version on this page applies to new downloads.</p>
+  </details>
+  <details style="margin-top:12px;color:var(--muted);font-size:.85rem">
+    <summary style="cursor:pointer">Privacy &amp; statistics</summary>
+    <p>When you visit, you automatically get a random, anonymous user ID (no name, no e-mail). Stored are your feedback and
+    usage statistics: page views, time on the page and listening time per song (to the nearest 10 seconds), plus device type,
+    browser, engine version and the result of a speed test. These tables contain no IP address. If you register with an
+    e-mail address, it is stored as well. The data is hosted at Supabase (database provider). The counters below the turntables
+    show only totals of the last 30 days. Statistics can be switched off in the account panel (top right) and stay
+    off if your browser sends “Do Not Track”.</p>
+  </details>
+  </div>
+</main>
+</div>
+<script src="app/mixvisual.js"></script>
+<script src="app/download.js"></script>
+<script>
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  // Engine key names ("F# phrygian") are already English.
+  const deKey = (k) => k;
+  const HOW = { "cut": "hard cut", "fast blend": "fast blend", "slow blend": "slow blend", "filter blend": "filter blend" };
+
+  // "#terms" links open the terms of use.
+  const openTerms = () => { if (location.hash === "#terms") { const t = document.getElementById("terms"); if (t) { t.open = true; t.scrollIntoView({ block: "start" }); } } };
+  window.addEventListener("hashchange", openTerms);
+  document.addEventListener("DOMContentLoaded", openTerms);
+
+  // Only one player at a time.
+  document.addEventListener("play", (e) => {
+    for (const a of document.querySelectorAll("audio")) if (a !== e.target) a.pause();
+  }, true);
+
+  async function getJson(url) {
+    const r = await fetch(url, { cache: "no-store" });
+    if (!r.ok) throw new Error(url);
+    return r.json();
+  }
+
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4C5.2 15.2 3 12.1 3 8.9 3 6.2 5 4.5 7.3 4.5c1.9 0 3.5 1.1 4.7 3 1.2-1.9 2.8-3 4.7-3C19 4.5 21 6.2 21 8.9c0 3.2-2.2 6.3-9 11.5z"/></svg>';
+  const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const favBtn = (extra = "") => `<button class="heart" ${extra} aria-pressed="false" aria-label="Add to favorites">${HEART}</button>`;
+  /** Show the state of every heart on the page from the favourites list. */
+  function refreshHearts() {
+    const f = window.TechnoFavs;
+    document.querySelectorAll(".heart[data-seed]").forEach((b) => {
+      const on = !!f && f.has(b.dataset.genre, Number(b.dataset.seed));
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "Remove from favorites" : "Add to favorites");
+    });
+  }
+
+  function renderFavs() {
+    const box = document.getElementById("favs");
+    const g = genreNow();
+    const f = window.TechnoFavs;
+    const favs = f ? f.forGenre(g.id) : [];
+    if (!favs.length) {
+      box.innerHTML = `<p class="meta" style="margin:0">No ${esc(g.name)} favorites yet. Tap the heart on the playing song or in a mix tracklist to add it here.</p>`;
+      return;
+    }
+    box.innerHTML = `
+      <div class="head"><span class="title">${favs.length} ${esc(g.name)} favorite${favs.length === 1 ? "" : "s"}</span></div>
+      <button class="play" id="fav-play" style="margin-top:0"><svg class="ico-play" viewBox="0 0 24 24" style="display:inline"><path d="M7 4.5v15l13-7.5z"/></svg><span>Play favorites as a mix</span></button>
+      <ol class="tracks favlist">${favs.map((s) => `
+        <li>
+          <span class="song-key">${s.title ? esc(s.title) : "Seed " + s.seed}</span>
+          <span class="cam">${window.TechnoDownload ? window.TechnoDownload.button(`data-fav="${s.seed}"`, "Download this song") : ""}${favBtn(`data-genre="${esc(s.genre)}" data-seed="${s.seed}"`)}</span>
+          <span class="how">${s.artist ? esc(s.artist) + " · " : ""}${s.key ? esc(s.key) + " · " : ""}${s.bpm} BPM · Seed ${s.seed}</span>
+        </li>`).join("")}
+      </ol>
+      <p class="label" style="margin:10px 0 0">Favorites are generated again when played, in the order you added them. After an engine update a song can sound different from when you liked it.</p>`;
+    box.querySelectorAll(".heart").forEach((b, i) => b.addEventListener("click", () => f.toggle({ genre: favs[i].genre, seed: favs[i].seed, root: favs[i].root, bpm: favs[i].bpm })));
+    box.querySelectorAll(".dl[data-fav]").forEach((b, i) => b.addEventListener("click", () => window.TechnoDownload.song(favs[i], b)));
+    box.querySelector("#fav-play").addEventListener("click", () => window.TechnoLive && window.TechnoLive.playFavorites(g.id));
+    refreshHearts();
+  }
+  window.addEventListener("favchange", () => { renderFavs(); refreshHearts(); });
+
+  const genreNow = () => (window.TechnoGenre ? window.TechnoGenre.current() : { id: "techno", name: "Techno" });
+  // Mix files: techno keeps its original names, other genres get a prefix.
+  const mixFile = (genre, seed) => (genre === "techno" ? `audio/mix-${seed}` : `audio/${genre}-mix-${seed}`);
+
+  function mixCard(seed, set, meta, newest, genre) {
+    const el = document.createElement("section");
+    el.className = "card";
+    const songs = set.songs || [];
+    const build = (meta.commit || "").slice(0, 7);
+    const date = meta.built ? new Date(meta.built.replace("Z", ":00Z")).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+    el.innerHTML = `
+      <div class="head">
+        <span class="title">Mix #${seed}</span>
+        <span class="meta">${songs.length} songs · ${set.bpm} BPM · ${mmss(set.duration)}</span>
+        ${newest ? '<span class="pill">new</span>' : ""}
+      </div>
+      ${build ? `<p class="meta" style="margin:-6px 0 10px;font-size:.85rem">Build ${esc(build)}${date ? " · " + esc(date) : ""}</p>` : ""}
+      <audio controls controlslist="nodownload" preload="none" src="${mixFile(genre, seed)}.mp3"></audio>
+      <div class="dl-row">
+        <span class="label">Free to use, also commercially – <a href="#terms">terms</a></span>
+        ${window.TechnoDownload ? window.TechnoDownload.button("data-mix", "Download mix") : ""}
+      </div>
+      <div class="fb-row">
+        <span class="label">Feedback on the current moment</span>
+        <button class="btn thumb" data-r="up" aria-label="Thumbs up">👍</button>
+        <button class="btn thumb" data-r="down" aria-label="Thumbs down">👎</button>
+        <button class="btn thumb" data-r="idea" aria-label="Idea">💡</button>
+      </div>
+      <ol class="tracks">${songs.map((s, i) => `
+        <li data-start="${s.start}" data-i="${i}">
+          <span class="time">${mmss(s.start)}</span>
+          <span class="song-key">${s.title ? esc(s.title) : esc(deKey(s.key))}</span>
+          <span class="cam"><span>${esc(s.camelot)}</span>${favBtn(`data-genre="${genre}" data-seed="${s.seed}" data-i="${i}"`)}</span>
+          <span class="how">${s.artist ? esc(s.artist) + " · " : ""}${s.title ? esc(deKey(s.key)) + " · " : ""}${s.transition ? esc(HOW[s.transition] || s.transition) : "start"} · Seed ${s.seed}</span>
+        </li>`).join("")}
+      </ol>
+      <details><summary>Song structure</summary><pre>${songs.map((s) =>
+        `#${s.index + 1}  ${s.artist ? esc(s.artist) + " – " + esc(s.title) + "  " : ""}Seed ${s.seed}  ${esc(deKey(s.key))} (${esc(s.camelot)})\n${esc(s.structure)}`).join("\n\n")}</pre></details>`;
+    const audio = el.querySelector("audio");
+    const dlb = el.querySelector(".dl[data-mix]");
+    if (dlb) {
+      dlb.querySelector(".dl-text").textContent = "Download mix";
+      dlb.dataset.label = "Download mix";
+      const gname = (window.TechnoGenre ? window.TechnoGenre.list.find((x) => x.id === genre) : null) || { name: genre };
+      dlb.addEventListener("click", () => window.TechnoDownload.mix(`${mixFile(genre, seed)}.mp3`, `Techno.Generator - ${gname.name} Mix ${seed}`, dlb));
+    }
+    // Visuals mode drives the turntables from this mix (see app/mixvisual.js).
+    el._mix = { audio, songs, set, seed, genre, build };
+    const rows = [...el.querySelectorAll("li")];
+    el.querySelectorAll(".heart").forEach((b) => b.addEventListener("click", (e) => {
+      e.stopPropagation(); // do not jump to the song
+      const s = songs[Number(b.dataset.i)];
+      const root = NOTE_NAMES.indexOf(String(s.key).split(" ")[0]);
+      if (window.TechnoFavs && root >= 0) {
+        window.TechnoFavs.toggle({ genre, seed: s.seed, root, bpm: s.bpm, title: s.title || "", artist: s.artist || "", key: s.key, build });
+      }
+    }));
+    el.querySelectorAll(".fb-row .thumb").forEach((b) => b.addEventListener("click", () => {
+      const t = audio.currentTime;
+      // The previous song stays on display until it is faded out (see app/mixvisual.js).
+      let cur = 0;
+      songs.forEach((s, i) => { if (t >= s.start) cur = i; });
+      if (window.TechnoSongAt) cur = window.TechnoSongAt(songs, t);
+      const into = window.TechnoBlendInto ? window.TechnoBlendInto(songs, t) : -1;
+      const s = songs[cur] || {};
+      window.TechnoFeedback && window.TechnoFeedback.open({
+        source: "Mix", genre, mixSeed: seed, mixSongs: songs.length, songIndex: cur, songSeed: s.seed, build,
+        blendInto: into >= 0 ? into : undefined, blendTitle: into >= 0 ? songs[into].title || undefined : undefined,
+        key: deKey(s.key), camelot: s.camelot, bpm: set.bpm, time: mmss(t),
+        title: s.artist ? `${s.artist} – ${s.title}` : undefined,
+      }, b.dataset.r);
+    }));
+    const mark = (cur) => rows.forEach((li, i) => li.classList.toggle("now", i === cur));
+    rows.forEach((li, i) => li.addEventListener("click", () => {
+      const t = parseFloat(li.dataset.start);
+      mark(i);
+      // With preload="none" the position can only be set once metadata is known.
+      if (audio.readyState >= 1) audio.currentTime = t;
+      else audio.addEventListener("loadedmetadata", () => { audio.currentTime = t; }, { once: true });
+      audio.play().catch(() => {});
+    }));
+    audio.addEventListener("timeupdate", () => {
+      const t = audio.currentTime;
+      let cur = 0;
+      rows.forEach((li, i) => { if (t >= parseFloat(li.dataset.start)) cur = i; });
+      if (window.TechnoSongAt) cur = window.TechnoSongAt(songs, t);
+      if (!audio.paused) {
+        mark(cur);
+        const s = songs[cur];
+        if (s && window.TechnoStats) {
+          window.TechnoStats.setNow({
+            source: "mix", genre, source_seed: seed, song_seed: s.seed, song_index: cur,
+            title: s.title || null, artist: s.artist || null,
+          });
+        }
+      }
+    });
+    return el;
+  }
+
+  async function songCard(seed) {
+    const info = await fetch(`audio/seed-${seed}.txt`).then((r) => r.text()).catch(() => "");
+    const key = info.match(/^key\s+(.+?) \((\w+)\)/m) || [];
+    const tempo = (info.match(/^tempo\s+(\d+) BPM/m) || [])[1];
+    const sounds = (info.match(/^sounds\s+(.+)$/m) || [])[1];
+    const el = document.createElement("section");
+    el.className = "card";
+    el.innerHTML = `
+      <div class="head">
+        <span class="title">Seed ${seed}</span>
+        <span class="meta">${key[1] ? esc(deKey(key[1])) : ""}${tempo ? " · " + tempo + " BPM" : ""}</span>
+        ${key[2] ? `<span class="pill">${esc(key[2])}</span>` : ""}
+      </div>
+      <audio controls preload="none" src="audio/seed-${seed}.mp3"></audio>
+      ${sounds ? `<p class="meta" style="margin:8px 0 0;font-size:.9rem">${esc(sounds)}</p>` : ""}
+      <details><summary>Song DNA &amp; structure</summary><pre>${esc(info)}</pre></details>`;
+    return el;
+  }
+
+  let indexPromise = null;
+  let loadRun = 0;
+  async function load() {
+    const run = ++loadRun;
+    const g = genreNow();
+    const mixBox = document.getElementById("mixes");
+    const songBox = document.getElementById("songs");
+    for (const a of mixBox.querySelectorAll("audio")) a.pause();
+    let index;
+    try {
+      indexPromise = indexPromise || getJson("songs.json");
+      index = await indexPromise;
+    } catch (e) {
+      indexPromise = null;
+      mixBox.innerHTML = '<p class="err">songs.json is missing – the site has not been built yet.</p>';
+      return;
+    }
+    // Mixes from before the genre switcher have no genre: they are techno.
+    const mixes = (index.mixes || []).filter((m) => ((typeof m === "object" && m.genre) || "techno") === g.id);
+    const cards = [];
+    let first = true;
+    for (const m of mixes) {
+      const seed = typeof m === "object" ? m.seed : m;
+      const meta = typeof m === "object" ? m : {};
+      try {
+        cards.push(mixCard(seed, await getJson(`${mixFile(g.id, seed)}.json`), meta, first && !!meta.commit, g.id));
+        first = false;
+      } catch (e) {
+        const p = document.createElement("p");
+        p.className = "err";
+        p.textContent = `Mix ${seed} is missing.`;
+        cards.push(p);
+      }
+    }
+    if (run !== loadRun) return; // the genre changed while loading
+    mixBox.innerHTML = "";
+    cards.forEach((c) => mixBox.appendChild(c));
+    refreshHearts();
+    if (window.TechnoMixVisual) window.TechnoMixVisual.set(cards.map((c) => c._mix).filter(Boolean));
+    if (!mixes.length) {
+      mixBox.innerHTML = `<p class="meta">No ${esc(g.name)} mixes yet – the first one arrives with the next push. The live set above already works.</p>`;
+    }
+    // Endless radio: when a mix ends, the next one starts (and after the last, the first).
+    const mixAudios = [...mixBox.querySelectorAll("audio")];
+    mixAudios.forEach((au, i) => au.addEventListener("ended", () => {
+      const next = mixAudios[(i + 1) % mixAudios.length];
+      if (!next) return;
+      next.currentTime = 0;
+      next.play().catch(() => {});
+      next.closest(".card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }));
+    if (mixAudios.length > 1) {
+      mixBox.insertAdjacentHTML("afterbegin", '<p class="meta" style="margin:0 0 12px">The mixes play back to back endlessly – a good alternative if the live set stutters on a device.</p>');
+    }
+    songBox.innerHTML = "";
+    if (g.id === "techno") for (const seed of index.seeds || []) songBox.appendChild(await songCard(seed));
+    // Single songs are no longer published; hide the section when empty.
+    if (!(index.seeds || []).length || g.id !== "techno") {
+      songBox.hidden = true;
+      document.getElementById("songs-title").hidden = true;
+    }
+
+    const sha = (index.commit || "").slice(0, 7);
+    document.getElementById("foot").innerHTML =
+      `Build <code>${esc(sha)}</code> · ${esc(index.built || "")}`;
+  }
+  load();
+  window.addEventListener("genrechange", () => { load(); dots(); renderFavs(); });
+  renderFavs();
+  function dots() {
+    const box = document.getElementById("g-dots");
+    if (!box || !window.TechnoGenre) return;
+    const cur = window.TechnoGenre.current().id;
+    box.innerHTML = (window.TechnoGenre.shown || window.TechnoGenre.list).map((x) => `<span class="${x.id === cur ? "on" : ""}"></span>`).join("");
+  }
+  dots();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<script src="app/config.js"></script>
+<script src="app/feedback.js"></script>
+<script src="app/tagline.js"></script>
+<script type="module" src="app/db.js"></script>
+<script type="module" src="app/stats.js"></script>
+<script type="module" src="app/favorites.js"></script>
+<script type="module" src="app/account.js"></script>
+<script type="module" src="app/counters.js"></script>
+<script type="module" src="app/live.js"></script>
+<script type="module" src="app/visuals.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+set 157080  10 songs  136 BPM  48:45
+    0:00  start         Rameks Rendos – Beacon  [seed 153582, D phrygian (7A)]  long_sub/hoover/dub_chord/pluck_arp/breakdown_pad/drone_dark
+    7:45  fast blend    Haldous Tadoyn – Falling Lights  [seed 966057, G minor (6A)]  rolling/rave_detune/dub_chord/pluck_arp/string_pad/drone_dark
+   11:45  fast blend    Verom – Analog Piston  [seed 274441, G minor (6A)]  distorted_saw/supersaw/organ/dub_chord/breakdown_pad/drone_dark
+   16:00  cut           Granix Jorkaem – Last Cellar  [seed 174454, D phrygian (7A)]  long_sub/hoover/hollow_square/pluck_arp/choir_pad/drone_slow
+   20:42  filter blend  Faceless Shelter – Cipher of Pendulum  [seed 9532, A harmonic minor (8A)]  sub/pluck_lead/organ/fm_stab/square_pad/drone_slow
+   26:21  fast blend    Talvek – Ember  [seed 413518, A phrygian (8A)]  fm_growl/hoover/dub_chord/vox_stab/choir_pad/drone_dark
+   30:49  filter blend  Nynisk – Visitor  [seed 325224, D minor (7A)]  rolling/supersaw/dub_chord/pluck_arp/breakdown_pad/drone_slow
+   35:45  fast blend    Ulmex Tordoyn – Exile of Signal  [seed 987697, G minor (6A)]  industrial_fm/pluck_lead/fm_stab/pluck_arp/breakdown_pad/drone_slow
+   38:21  slow blend    Krnim – Drift 808 (Dub)  [seed 965776, D phrygian (7A)]  rolling/rave_detune/dub_chord/pluck_arp/string_pad/drone_slow
+   42:35  slow blend    Tadoax Division – Beton  [seed 109726, A phrygian (8A)]  sh101/acid_lead/dub_chord/pluck_arp/choir_pad/drone_dark
+rendered in 476.3s = 6x realtime
+peak -0.80 dBFS, rms -9.7 dBFS -> ../_site/audio/mix-157080.wav

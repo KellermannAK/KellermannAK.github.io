@@ -1,0 +1,13 @@
+set 701475  10 songs  121 BPM  47:08
+    0:00  start         Smooth Window – Liquid Honey (Extended Mix)  [seed 426988, D# dorian (2A)]  octave/organ/vox_stab/soft_bell/string_pad/drone_dark
+    3:10  slow blend    Olira Sound System – Better Devotion  [seed 481805, D# dorian (2A)]  sub/supersaw/organ/organ/string_pad/drone_dark
+    6:20  slow blend    Isalao Sound System – Electric Family  [seed 636362, G# dorian (1A)]  octave/pluck_lead/vox_stab/organ/string_pad/drone_dark
+   11:54  slow blend    Romie Belsay – Funky Sand III (Extended Mix)  [seed 988220, G# dorian (1A)]  sub/flute/dub_chord/organ/string_pad/drone_dark
+   16:07  slow blend    Delloey – Sweet Sunshine  [seed 454319, D# dorian (2A)]  rolling/pluck_lead/hollow_square/organ/string_pad/drone_slow
+   21:41  filter blend  Kaelle – Beautiful Heart  [seed 80797, A# dorian (3A)]  long_sub_house/glide/organ/organ/string_pad/drone_dark
+   25:55  slow blend    Minlia Ensemble – Floating Island  [seed 171558, F dorian (4A)]  octave/organ/dub_chord/organ/choir_pad/drone_slow
+   32:00  fast blend    Emiloro – Honest Boulevard (Piano Mix)  [seed 939664, C dorian (5A)]  sub/pluck_lead/organ/organ/choir_pad/drone_slow
+   36:29  filter blend  Smooth Window – Soulful Mirror  [seed 716204, F minor (4A)]  organ_bass/glide/dub_chord/organ/string_pad/drone_dark
+   41:31  fast blend    Zelai Ensemble & Flonono Pasaan – Dreaming Memories  [seed 729811, C dorian (5A)]  sub/pluck_lead/organ/organ/choir_pad/drone_dark
+rendered in 544.7s = 5x realtime
+peak -0.80 dBFS, rms -14.2 dBFS -> ../_site/audio/house-mix-701475.wav
