@@ -1,0 +1,13 @@
+set 560331  10 songs  121 BPM  51:06
+    0:00  start         Leetae Kalae – Satin (Piano Mix)  [seed 923710, G# dorian (1A)]  sh101/glide/vox_stab/organ/string_pad/drone_dark
+    5:49  filter blend  Paito – Summer Flame  [seed 361366, A dorian (8A)]  sub/pluck_lead/organ/organ/string_pad/drone_dark
+   11:22  filter blend  Solnoel – Embrace 6AM  [seed 613143, B minor (10A)]  octave/organ/dub_chord/organ/string_pad/drone_slow
+   15:36  filter blend  Aminoio Quartet – Fever  [seed 767624, C# minor (12A)]  sh101/supersaw/dub_chord/organ/string_pad/drone_dark
+   20:21  filter blend  Isaveito – Warmer Velvet  [seed 69453, D# minor (2A)]  organ_bass/pluck_lead/organ/organ/string_pad/drone_slow
+   25:39  slow blend    Nirian – Weekend / Love  [seed 472178, F# major (2B)]  long_sub_house/supersaw/vox_stab/organ/string_pad/drone_dark
+   30:08  slow blend    P.Z. – Funky Kiss (Extended Mix)  [seed 394095, A# dorian (3A)]  octave/organ/organ/organ/choir_pad/drone_dark
+   35:26  fast blend    Nilnia Isaette – Kiss  [seed 822338, A# dorian (3A)]  sh101/flute/dub_chord/hollow_square/string_pad/drone_slow
+   40:43  slow blend    Late Paradise – Herzschlag  [seed 395177, F minor (4A)]  long_sub_house/pluck_lead/vox_stab/organ/choir_pad/drone_dark
+   45:29  slow blend    Nirian – Weekend Twilight  [seed 5638, C dorian (5A)]  octave/hollow_square/organ/organ/string_pad/drone_slow
+rendered in 522.0s = 6x realtime
+peak -0.80 dBFS, rms -14.9 dBFS -> ../_site/audio/house-mix-560331.wav

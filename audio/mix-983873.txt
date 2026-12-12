@@ -1,0 +1,13 @@
+set 983873  10 songs  134 BPM  49:58
+    0:00  start         Fentaen – Severed Witness IV  [seed 692461, F minor (4A)]  long_sub/pluck_lead/organ/pluck_arp/breakdown_pad/drone_dark
+    5:15  filter blend  Stoar Cornd – Fading Lights  [seed 469705, F minor (4A)]  industrial_fm/hoover/fm_stab/pluck_arp/choir_pad/drone_slow
+   10:30  fast blend    Nyzex – Neon of Core  [seed 584700, A# minor (3A)]  acid/pluck_lead/dub_chord/pluck_arp/square_pad/drone_dark
+   16:00  filter blend  Talniax Systems – Nameless Midnight  [seed 829049, A minor (8A)]  long_sub/rave_detune/fm_stab/pluck_arp/choir_pad/drone_slow
+   19:49  cut           Tarak Salois – Wide Cathedral  [seed 591397, D minor (7A)]  reese/supersaw/dub_chord/pluck_arp/breakdown_pad/drone_dark
+   23:52  slow blend    Outer Orbit – Ebene  [seed 114960, C minor (5A)]  long_sub/rave_detune/pluck_arp/pluck_arp/choir_pad/drone_dark
+   30:05  fast blend    T.T.U. & Oszeix – Shattered Underpass  [seed 467944, C minor (5A)]  rolling/supersaw/fm_stab/fm_stab/choir_pad/drone_dark
+   34:37  filter blend  Tatax – Faceless Harbour (Tool)  [seed 361950, F minor (4A)]  octave/pluck_lead/hollow_square/dub_chord/square_pad/drone_slow
+   39:09  filter blend  Mortaul – Electric Hammer  [seed 799802, A# minor (3A)]  distorted_saw/rave_detune/dub_chord/pluck_arp/choir_pad/drone_dark
+   44:25  fast blend    Kalzeix – Pulsing Pillars  [seed 776074, D# minor (2A)]  industrial_fm/hollow_square/hollow_square/fm_stab/square_pad/drone_dark
+rendered in 453.3s = 7x realtime
+peak -0.80 dBFS, rms -10.3 dBFS -> ../_site/audio/mix-983873.wav

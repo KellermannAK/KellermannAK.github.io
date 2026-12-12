@@ -1,0 +1,13 @@
+set 592007  10 songs  180 BPM  37:22
+    0:00  start         Pale Wire – Electric Outpost IX  [seed 389288, G minor (6A)]  speedbass_pluck_wah/speedbass_reese_lead/rave_stab/film_horn/film_strings/film_glide
+    3:22  filter blend  Outer Exile – Falling Machines  [seed 655484, C minor (5A)]  speedbass_pluck/speedbass_glide/rave_stab/film_horn/film_strings/film_glide
+    6:34  filter blend  Selnith – Distant Warehouse  [seed 627562, C phrygian (5A)]  speedbass_pluck_wah/speedbass_pluck_lead/dub_chord/film_horn/film_strings/film_glide
+   11:12  fast blend    Tornir – Sunken Steel V  [seed 364916, F phrygian (4A)]  speedbass_pluck/speedbass_square/rave_stab/film_horn/film_strings/film_glide
+   14:45  filter blend  Tarak Salois – Drone  [seed 159274, E harmonic minor (9A)]  speedbass_pluck/speedbass_square/speedbass_vox/epic_synth_lead/epic_synth_pad/epic_synth_glide
+   18:18  slow blend    Corar – Mass / Specter  [seed 663301, A minor (8A)]  speedbass_pluck_wah/speedbass_supersaw/rave_stab/film_horn/film_strings/film_glide
+   22:24  cut           Dravear Xeikax – Turbine 9  [seed 365801, G minor (6A)]  speedbass_pluck/speedbass_reese_lead/dub_chord/epic_synth_lead/epic_synth_pad/epic_synth_glide
+   25:46  slow blend    B.M.I. – Shattered Colony  [seed 602504, D minor (7A)]  speedbass_pluck/speedbass_square/rave_stab/film_horn/film_strings/film_glide
+   28:48  slow blend    Norkan – Weightless Carbon  [seed 713757, G harmonic minor (6A)]  speedbass_pluck_wah/speedbass_supersaw/dub_chord/film_horn/film_strings/film_glide
+   33:04  cut           Draveks – Cellar 2049  [seed 200322, F# minor (11A)]  speedbass_pluck/speedbass_reese_lead/speedbass_vox/epic_synth_lead/epic_synth_pad/epic_synth_glide
+rendered in 338.1s = 7x realtime
+peak -0.80 dBFS, rms -11.5 dBFS -> ../_site/audio/speedbass-mix-592007.wav

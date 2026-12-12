@@ -1,0 +1,13 @@
+set 584088  10 songs  78 BPM  46:03
+    0:00  start         Lioio – Silver Bay  [seed 499850, A dorian (8A)]  sub/organ/dub_chord/organ/string_pad/drone_slow
+    5:20  filter blend  Viralo – Island Vol. 1 (Ambient Mix)  [seed 26146, A# minor (3A)]  organ_bass/flute/vox_stab/soft_bell/choir_pad/air_breath
+    9:50  slow blend    Saneelle – Late Sunset (Acoustic Version)  [seed 166867, F minor (4A)]  sub/pluck_lead/organ/organ/string_pad/drone_slow
+   13:56  filter blend  Elaneen – Lazy Warmth III (Acoustic Version)  [seed 890064, C dorian (5A)]  pluck_bass/flute/organ/organ/string_pad/air_breath
+   18:27  filter blend  Elaan – Regen (Ambient Mix)  [seed 643758, D# major (5B)]  sub/pluck_lead/vox_stab/organ/string_pad/air_breath
+   23:23  filter blend  Hazy Dusk – Slow Lantern  [seed 740853, G minor (6A)]  organ_bass/flute/hollow_square/soft_bell/string_pad/air_breath
+   26:40  filter blend  Roloari Collective – Distant Island III  [seed 121635, G minor (6A)]  sub/glide/organ/organ/string_pad/air_choir
+   31:10  slow blend    Elaneen – Lazy Velvet  [seed 731817, C minor (5A)]  pluck_bass/pluck_lead/hollow_square/organ/breakdown_pad/drone_dark
+   36:06  fast blend    Z.O. – Shore (Ambient Mix)  [seed 731677, F minor (4A)]  sub/glide/organ/organ/string_pad/drone_slow
+   41:01  slow blend    Asanoa Leena – Fading Stream  [seed 112616, A# minor (3A)]  pluck_bass/organ/organ/organ/string_pad/drone_slow
+rendered in 503.0s = 5x realtime
+peak -1.19 dBFS, rms -19.8 dBFS -> ../_site/audio/chillout-mix-584088.wav
