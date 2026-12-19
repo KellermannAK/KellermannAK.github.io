@@ -1,0 +1,13 @@
+set 404008  10 songs  69 BPM  46:29
+    0:00  start         Hazy Pine – Gentle Glow  [seed 770051, G dorian (6A)]  organ_bass/flute/vox_stab/organ/air_pad/drone_slow
+    4:38  slow blend    Tiena & Unanaan – Breath (Acoustic Version)  [seed 981240, D minor (7A)]  pluck_bass/pluck_lead/soft_bell/organ/glass_pad/drone_dark
+   10:12  filter blend  Roloari Collective – Little Moss  [seed 213625, E minor (9A)]  sub/glide/dub_chord/pluck_arp/glass_pad/air_breath
+   13:54  slow blend    Early Bay & B.C. – Open Harbour (Piano Version)  [seed 431634, F# minor (11A)]  pluck_bass/pluck_lead/hollow_square/hollow_square/choir_pad/air_breath
+   17:37  filter blend  Unaelle – Old Afterglow (Acoustic Version)  [seed 167032, G# dorian (1A)]  sub/glide/dub_chord/organ/warm_analog_pad/air_choir
+   21:47  slow blend    Lionaa Ensemble & Asara Silnaora – Starlight (Ambient Mix)  [seed 372863, G# dorian (1A)]  sh101/organ/vox_stab/organ/string_pad/air_breath
+   25:02  slow blend    Asaloine – Muted Breeze IV  [seed 883953, D# minor (2A)]  sub/flute/organ/organ/string_pad/air_choir
+   30:36  fast blend    Saneelle – Glowing Nights  [seed 266199, A# dorian (3A)]  sh101/pluck_lead/organ/organ/air_pad/air_breath
+   34:19  slow blend    Unanaove Salira – Fading Thaw  [seed 678962, F minor (4A)]  pluck_bass/flute/vox_stab/organ/choir_pad/drone_dark
+   39:53  fast blend    Unanean – Cabin  [seed 511253, C minor (5A)]  sub/pluck_lead/dub_chord/organ/air_pad/air_breath
+rendered in 420.1s = 7x realtime
+peak -1.09 dBFS, rms -20.6 dBFS -> ../_site/audio/chillout-mix-404008.wav

@@ -1,0 +1,8 @@
+Radio voice components (downloaded on demand when a listener loads the radio voice):
+- ONNX Runtime Web 1.20.1, MIT License, https://github.com/microsoft/onnxruntime
+- piper-phonemize (WebAssembly build @diffusionstudio/piper-wasm 1.0.0) with espeak-ng,
+  GPL-3.0-or-later. Source: https://github.com/rhasspy/piper-phonemize,
+  https://github.com/rhasspy/espeak-ng, build steps https://github.com/wide-video/piper-wasm
+- Piper voice models (MIT, https://github.com/rhasspy/piper), rhasspy/piper-voices revision
+  a71e68ee0ba811eb9dccd018bcc7c824aaf3ac3e:
+  de_DE-thorsten-medium (Thorsten-Voice dataset, CC0), en_US-ljspeech-medium (LJ Speech, public domain)

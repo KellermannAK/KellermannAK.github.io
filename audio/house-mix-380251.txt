@@ -1,0 +1,13 @@
+set 380251  10 songs  121 BPM  48:43
+    0:00  start         Coastal Window – Glowing Morning  [seed 125140, E dorian (9A)]  long_sub_house/pluck_lead/dub_chord/organ/warm_analog_pad/drone_dark
+    4:29  filter blend  Oliveena Experience & Little Gathering – Freiheit (Extended Mix)  [seed 23124, E minor (9A)]  rolling/supersaw/vox_stab/organ/choir_pad/drone_dark
+   10:34  fast blend    Isalae – Easy Spirit  [seed 796790, B dorian (10A)]  sh101/pluck_lead/hollow_square/pluck_arp/choir_pad/drone_dark
+   15:04  filter blend  F.Z.Q. – Rooftop 121  [seed 321028, C dorian (5A)]  pluck_bass/supersaw/vox_stab/organ/string_pad/drone_slow
+   19:34  slow blend    Samian – Thunder of Family (Dub Mix)  [seed 400025, C dorian (5A)]  sub/glide/organ/organ/warm_analog_pad/drone_dark
+   24:19  slow blend    Yumila Orchestra – Garden  [seed 280117, G dorian (6A)]  organ_bass/organ/vox_stab/organ/choir_pad/drone_dark
+   28:33  slow blend    Bolaani & Ganoena – Golden Piano  [seed 898096, G minor (6A)]  octave/hollow_square/organ/organ/breakdown_pad/drone_dark
+   34:06  filter blend  Smooth Window – Lichtblick  [seed 337177, A dorian (8A)]  sh101/pluck_lead/dub_chord/organ/breakdown_pad/drone_slow
+   39:24  filter blend  Delnay – Lagoon Pt. 2  [seed 71711, F major (7B)]  pluck_bass/glide/vox_stab/organ/choir_pad/drone_dark
+   43:06  filter blend  Deep Waves – Precious Mirror (Piano Mix)  [seed 331235, D minor (7A)]  octave/pluck_lead/fm_stab/pluck_arp/breakdown_pad/drone_slow
+rendered in 384.2s = 8x realtime
+peak -0.80 dBFS, rms -14.9 dBFS -> ../_site/audio/house-mix-380251.wav

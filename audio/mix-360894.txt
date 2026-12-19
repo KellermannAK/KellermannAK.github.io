@@ -1,0 +1,13 @@
+set 360894  10 songs  134 BPM  47:20
+    0:00  start         Tarak Salois – Carbon Signal VII  [seed 79053, B harmonic minor (10A)]  long_sub/hoover/hollow_square/fm_stab/string_pad/drone_dark
+    5:00  cut           Ulniis – Steel 2049  [seed 81021, B phrygian (10A)]  sh101/pluck_lead/fm_stab/vox_stab/dark_sub_pad/drone_slow
+    9:04  filter blend  Kalrok – Mechanism  [seed 363528, A minor (8A)]  distorted_saw/hoover/dub_chord/hollow_square/choir_pad/drone_dark
+   13:08  slow blend    A.B. – Primal Cycle (Tool)  [seed 96950, D phrygian (7A)]  reese/rave_detune/fm_stab/pluck_arp/breakdown_pad/drone_dark
+   18:23  slow blend    Toxic Nocturne – Third Shift  [seed 886439, D phrygian (7A)]  industrial_fm/hoover/pluck_arp/pluck_arp/dark_sub_pad/drone_slow
+   23:52  filter blend  Osidox Kalraus – Glass  [seed 734937, G phrygian (6A)]  long_sub/rave_detune/hollow_square/vox_stab/breakdown_pad/drone_slow
+   28:10  fast blend    Granix Jorkaem – Ancient Dock  [seed 808896, C minor (5A)]  pluck_bass/hoover/fm_stab/pluck_arp/dark_sub_pad/drone_slow
+   33:11  cut           Grazend – Grey Fracture  [seed 974908, C# minor (12A)]  long_sub/supersaw/hollow_square/hollow_square/choir_pad/drone_slow
+   37:00  filter blend  Granix Jorkaem – Funke  [seed 266192, D# minor (2A)]  sh101/hoover/dub_chord/hollow_square/breakdown_pad/drone_dark
+   42:16  filter blend  Jorniix – Hypnotic Rotor  [seed 137852, A# minor (3A)]  distorted_saw/hollow_square/fm_stab/vox_stab/breakdown_pad/drone_dark
+rendered in 362.9s = 8x realtime
+peak -0.80 dBFS, rms -11.5 dBFS -> ../_site/audio/mix-360894.wav

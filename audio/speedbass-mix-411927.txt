@@ -1,0 +1,13 @@
+set 411927  10 songs  180 BPM  39:41
+    0:00  start         Selion – Sunken Hour VII  [seed 978071, C# phrygian (12A)]  speedbass_pluck/speedbass_pluck_arp/speedbass_vox/film_horn/film_strings/film_glide
+    3:12  filter blend  Luudos – Noise 7  [seed 803194, G# minor (1A)]  speedbass_pluck_wah/speedbass_square/dub_chord/epic_synth_lead/epic_synth_pad/epic_synth_glide
+    7:06  cut           Irrien – Glut  [seed 603650, A phrygian (8A)]  speedbass_pluck/speedbass_glide/dub_chord/film_horn/film_strings/film_glide
+   11:22  filter blend  T.X. – Leere  [seed 544689, E minor (9A)]  speedbass_pluck_wah/speedbass_supersaw/rave_stab/epic_synth_lead/epic_synth_pad/epic_synth_glide
+   14:34  slow blend    Luudos – Schacht  [seed 129909, B minor (10A)]  speedbass_pluck/speedbass_square/dub_chord/film_horn/film_strings/film_glide
+   19:33  fast blend    D.U.L. – Basalt of Hypnosis  [seed 737305, F# minor (11A)]  speedbass_pluck_wah/speedbass_supersaw/hollow_square/film_horn/film_strings/film_glide
+   23:06  slow blend    Luudos – Abgrund (Dub)  [seed 828418, F# phrygian (11A)]  speedbass_pluck/speedbass_brass/dub_chord/epic_synth_lead/epic_synth_pad/epic_synth_glide
+   26:50  filter blend  Luudos – Parallel Satellite  [seed 533105, G phrygian (6A)]  speedbass_pluck/speedbass_supersaw/rave_stab/epic_synth_lead/epic_synth_pad/epic_synth_glide
+   31:17  filter blend  Irrien – Hunting Waves (Dub)  [seed 558460, G minor (6A)]  speedbass_pluck/speedbass_reese_lead/speedbass_vox/film_horn/film_strings/film_glide
+   35:12  slow blend    Ulniex – Subsonic Visitor (Tool)  [seed 174143, G# minor (1A)]  speedbass_pluck_wah/speedbass_supersaw/hollow_square/film_horn/film_strings/film_glide
+rendered in 266.3s = 9x realtime
+peak -0.80 dBFS, rms -11.8 dBFS -> ../_site/audio/speedbass-mix-411927.wav
