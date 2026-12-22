@@ -1,0 +1,13 @@
+set 514652  10 songs  122 BPM  49:38
+    0:00  start         Shining Citrus – Lagoon / Secret  [seed 403151, E dorian (9A)]  octave/pluck_lead/organ/organ/choir_pad/drone_dark
+    5:46  fast blend    Oliveena Experience & Little Gathering – Record  [seed 276435, A dorian (8A)]  long_sub_house/hollow_square/organ/organ/warm_analog_pad/drone_slow
+    9:42  slow blend    Boniah feat. Valono – Violet Sunrise (Piano Mix)  [seed 137215, F major (7B)]  octave/pluck_lead/hollow_square/organ/breakdown_pad/drone_dark
+   13:54  filter blend  Amisaah – Riviera  [seed 891430, G dorian (6A)]  sh101/hollow_square/organ/organ/breakdown_pad/drone_dark
+   18:05  slow blend    Zelielle – Dancer (Club Mix)  [seed 687122, A# major (6B)]  octave/organ/organ/organ/breakdown_pad/drone_slow
+   23:04  slow blend    Dailoa – Terrace / Morning  [seed 432864, C dorian (5A)]  sh101/pluck_lead/dub_chord/organ/warm_analog_pad/drone_slow
+   28:03  slow blend    Nelsalo – Moonlight / Jukebox (Dub Mix)  [seed 144134, D# major (5B)]  long_sub_house/organ/organ/hollow_square/choir_pad/drone_dark
+   33:02  slow blend    Deep Wonder – Fever  [seed 232606, F dorian (4A)]  pluck_bass/pluck_lead/organ/organ/air_pad/drone_slow
+   38:17  slow blend    Samian & Roliia Trio – Sweet Garden  [seed 816987, A# dorian (3A)]  long_sub_house/supersaw/organ/organ/square_pad/drone_dark
+   43:32  fast blend    Smooth Window – Spirit  [seed 576820, A# minor (3A)]  organ_bass/organ/hollow_square/organ/choir_pad/drone_dark
+rendered in 386.1s = 8x realtime
+peak -0.80 dBFS, rms -14.6 dBFS -> ../_site/audio/house-mix-514652.wav

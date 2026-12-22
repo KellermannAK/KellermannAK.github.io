@@ -1,0 +1,13 @@
+set 546328  10 songs  180 BPM  38:15
+    0:00  start         D.U.L. – Endless Shelter IX  [seed 253928, G# harmonic minor (1A)]  speedbass_pluck/speedbass_pluck_lead/rave_stab/film_horn/film_strings/film_glide
+    4:37  fast blend    Tarak Salois – Passage 2049  [seed 24265, D# minor (2A)]  speedbass_pluck_wah/speedbass_brass/dub_chord/film_horn/film_strings/film_glide
+    9:04  fast blend    Luudos – Weightless Ascent VII (Dub)  [seed 691837, A# phrygian (3A)]  speedbass_pluck/speedbass_supersaw/rave_stab/epic_synth_lead/epic_synth_pad/epic_synth_glide
+   12:37  filter blend  Kronir Collective – Smoke of Echo  [seed 639459, F minor (4A)]  speedbass_pluck/speedbass_supersaw/rave_stab/film_horn/film_strings/film_glide
+   15:49  slow blend    Mechanical Passage – Bottomless Rotor  [seed 570190, F# minor (11A)]  speedbass_pluck_wah/speedbass_supersaw/dub_chord/film_horn/film_strings/film_glide
+   20:37  cut           Xekaor Jorroon – Solstice / Tide  [seed 275815, C# minor (12A)]  speedbass_pluck/speedbass_square/rave_stab/film_horn/film_strings/film_glide
+   22:56  slow blend    Norkan – Rolling Waves (Tool)  [seed 523103, G# phrygian (1A)]  speedbass_pluck_wah/speedbass_acid/rave_stab/film_horn/film_strings/film_glide
+   26:08  slow blend    Draroor – Subsonic Ritual III (Dub)  [seed 101316, D# minor (2A)]  speedbass_pluck/speedbass_vox_chop/rave_stab/epic_synth_lead/epic_synth_pad/epic_synth_glide
+   29:20  slow blend    Halen – Echoing Echoes (Tool)  [seed 236640, A# phrygian (3A)]  speedbass_pluck_wah/speedbass_supersaw/rave_stab/film_horn/film_strings/film_glide
+   33:46  fast blend    Quaks – Silo of Specter  [seed 485089, F minor (4A)]  speedbass_pluck/speedbass_vox_chop/dub_chord/film_horn/film_strings/film_glide
+rendered in 257.1s = 9x realtime
+peak -0.80 dBFS, rms -11.4 dBFS -> ../_site/audio/speedbass-mix-546328.wav

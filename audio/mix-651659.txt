@@ -1,0 +1,13 @@
+set 651659  10 songs  135 BPM  49:35
+    0:00  start         Grakax – Dust of Concrete  [seed 661235, D minor (7A)]  rolling/rave_detune/dub_chord/pluck_arp/breakdown_pad/drone_slow
+    4:30  cut           Liquid Prism – Phantom Core  [seed 928564, G minor (6A)]  long_sub/hoover/organ/pluck_arp/square_pad/drone_dark
+    8:46  cut           Lorrois – Electric Erosion  [seed 349947, C minor (5A)]  rolling/supersaw/dub_chord/pluck_arp/square_pad/drone_dark
+   13:59  filter blend  Halth Orlim – Broken Steel  [seed 960844, A# minor (3A)]  distorted_saw/rave_detune/fm_stab/vox_stab/choir_pad/drone_slow
+   17:46  slow blend    Zorien – Reset  [seed 897421, A# minor (3A)]  sub/hoover/pluck_arp/vox_stab/breakdown_pad/drone_slow
+   22:31  slow blend    Selven – Vault  [seed 426305, D# phrygian (2A)]  rolling/supersaw/hollow_square/pluck_arp/square_pad/drone_slow
+   27:15  filter blend  Veloex Veron – Primal Hour III  [seed 969064, C# minor (12A)]  long_sub/rave_detune/organ/fm_stab/square_pad/drone_slow
+   32:42  filter blend  Irrien – Dark Drone  [seed 695878, C# harmonic minor (12A)]  sh101/pluck_lead/pluck_arp/pluck_arp/choir_pad/drone_slow
+   37:55  filter blend  Corvem Taevek – Untergrund  [seed 191941, G# harmonic minor (1A)]  rolling/hoover/hollow_square/pluck_arp/square_pad/drone_slow
+   43:22  fast blend    Seldoem Project – Strom  [seed 758667, G# phrygian (1A)]  pluck_bass/supersaw/pluck_arp/pluck_arp/glass_pad/drone_dark
+rendered in 389.7s = 8x realtime
+peak -0.80 dBFS, rms -11.3 dBFS -> ../_site/audio/mix-651659.wav

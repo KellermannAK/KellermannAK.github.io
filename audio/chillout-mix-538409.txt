@@ -1,0 +1,13 @@
+set 538409  10 songs  82 BPM  40:40
+    0:00  start         Nosaari – Lazy Lake  [seed 347042, C# major (3B)]  octave/flute/vox_stab/hollow_square/air_pad/air_breath
+    3:54  fast blend    Pure Dusk – Heimweg  [seed 530077, F dorian (4A)]  organ_bass/organ/vox_stab/organ/warm_analog_pad/drone_slow
+    8:35  slow blend    Early Bay – Starlight  [seed 925822, F dorian (4A)]  sub/flute/dub_chord/organ/warm_analog_pad/air_choir
+   12:29  slow blend    Nomaove Atelier – Remembering Nights (Acoustic Version)  [seed 495537, F minor (4A)]  sh101/glide/vox_stab/organ/string_pad/drone_dark
+   16:23  filter blend  I.E.D. – Hushed Afternoon  [seed 259268, F minor (4A)]  sub/flute/organ/soft_bell/glass_pad/air_breath
+   20:17  fast blend    Nonoora Project – Grey Thaw II (Acoustic Version)  [seed 745225, F dorian (4A)]  pluck_bass/organ/vox_stab/soft_bell/string_pad/drone_slow
+   23:48  slow blend    Selmiora – Slow Drift (Acoustic Version)  [seed 540140, C dorian (5A)]  octave/flute/dub_chord/organ/breakdown_pad/air_breath
+   26:55  filter blend  Saneelle – Willow Side B (Acoustic Version)  [seed 86909, C# minor (12A)]  sh101/glide/organ/organ/warm_analog_pad/air_choir
+   30:26  filter blend  Lioio – Slow Twilight IV (Piano Version)  [seed 33876, E major (12B)]  sub/flute/dub_chord/soft_bell/breakdown_pad/air_breath
+   34:43  fast blend    Tinoora – Hazy Velvet  [seed 298491, G# dorian (1A)]  pluck_bass/organ/organ/organ/square_pad/air_breath
+rendered in 398.4s = 6x realtime
+peak -0.93 dBFS, rms -18.0 dBFS -> ../_site/audio/chillout-mix-538409.wav
